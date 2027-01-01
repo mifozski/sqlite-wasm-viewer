@@ -2,15 +2,25 @@
   "name": "sqlite-wasm-viewer",
   "version": "1.3.0",
   "description": "Browser SQLite OPFS viewer for @sqlite.org/sqlite-wasm: inspect OPFS-backed databases, run SQL, and filter tables.",
-  "main": "dist/index.js",
+  "main": "dist/index.cjs",
+  "module": "dist/index.mjs",
+  "types": "index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.cjs",
+      "default": "./dist/index.mjs"
+    },
+    "./dist/*": "./dist/*"
+  },
   "homepage": "https://github.com/mifozski/sqlite-wasm-viewer#readme",
   "bugs": {
     "url": "https://github.com/mifozski/sqlite-wasm-viewer/issues"
   },
   "scripts": {
-    "build": "yarn build-transpile && yarn build-copy-css",
-    "build-transpile": "babel src --extensions .ts --out-dir=dist --presets=@babel/env,@babel/typescript",
-    "build-copy-css": "copyfiles -u 1 src/**/*.css dist",
+    "build": "node scripts/build.js",
+    "test": "node test/build.test.js",
     "publish": "yarn build && yarn npm publish"
   },
   "keywords": [
